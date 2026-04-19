@@ -1,0 +1,31 @@
+@baseUrl = http://localhost:8080
+
+### Listar directores
+GET {{baseUrl}}/directores
+
+### Obtener director por id
+@directorId = 00000000-0000-0000-0000-000000000001
+GET {{baseUrl}}/directores/{{directorId}}
+
+### Crear director
+POST {{baseUrl}}/directores
+Content-Type: application/json
+
+{
+  "nombre": "Christopher Nolan",
+  "nacionalidad": "Reino Unido",
+  "anyoNacimiento": 1970
+}
+
+### Actualizar director (reemplaza @directorId)
+PUT {{baseUrl}}/directores/{{directorId}}
+Content-Type: application/json
+
+{
+  "nombre": "Christopher Nolan",
+  "nacionalidad": "Reino Unido",
+  "anyoNacimiento": 1970
+}
+
+### Eliminar director
+DELETE {{baseUrl}}/directores/{{directorId}}

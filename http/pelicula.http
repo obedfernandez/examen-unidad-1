@@ -1,0 +1,58 @@
+@baseUrl = http://localhost:8080
+
+### Listar películas (incluye director y géneros)
+GET {{baseUrl}}/peliculas
+
+### Obtener película por id
+@peliculaId = 00000000-0000-0000-0000-000000000003
+GET {{baseUrl}}/peliculas/{{peliculaId}}
+
+### Crear película (solo director; sin géneros en esta operación)
+@directorId = 00000000-0000-0000-0000-000000000001
+POST {{baseUrl}}/peliculas
+Content-Type: application/json
+
+{
+  "titulo": "Interstellar",
+  "sinopsis": "Exploración espacial y relatividad.",
+  "anyoEstreno": 2014,
+  "duracionMinutos": 169,
+  "clasificacion": "PG-13",
+  "directorId": "{{directorId}}"
+}
+
+### Endpoint estrella: crear película con director existente y uno o más géneros
+@directorId = 00000000-0000-0000-0000-000000000001
+@generoA = 00000000-0000-0000-0000-000000000002
+@generoB = 00000000-0000-0000-0000-000000000003
+POST {{baseUrl}}/peliculas/con-generos
+Content-Type: application/json
+
+{
+  "titulo": "Inception",
+  "sinopsis": "Sueños dentro de sueños.",
+  "anyoEstreno": 2010,
+  "duracionMinutos": 148,
+  "clasificacion": "PG-13",
+  "directorId": "{{directorId}}",
+  "generoIds": [
+    "{{generoA}}",
+    "{{generoB}}"
+  ]
+}
+
+### Actualizar película
+PUT {{baseUrl}}/peliculas/{{peliculaId}}
+Content-Type: application/json
+
+{
+  "titulo": "Inception",
+  "sinopsis": "Sinopsis actualizada",
+  "anyoEstreno": 2010,
+  "duracionMinutos": 148,
+  "clasificacion": "PG-13",
+  "directorId": "{{directorId}}"
+}
+
+### Eliminar película
+DELETE {{baseUrl}}/peliculas/{{peliculaId}}

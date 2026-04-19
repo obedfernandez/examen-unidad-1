@@ -1,0 +1,29 @@
+@baseUrl = http://localhost:8080
+
+### Listar géneros
+GET {{baseUrl}}/generos
+
+### Obtener género por id
+@generoId = 00000000-0000-0000-0000-000000000002
+GET {{baseUrl}}/generos/{{generoId}}
+
+### Crear género
+POST {{baseUrl}}/generos
+Content-Type: application/json
+
+{
+  "nombre": "Ciencia ficción",
+  "descripcion": "Historias con tecnología o futuros especulativos"
+}
+
+### Actualizar género
+PUT {{baseUrl}}/generos/{{generoId}}
+Content-Type: application/json
+
+{
+  "nombre": "Ciencia ficción",
+  "descripcion": "Actualizado"
+}
+
+### Eliminar género
+DELETE {{baseUrl}}/generos/{{generoId}}
